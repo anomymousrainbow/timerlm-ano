@@ -4,8 +4,6 @@ Code and benchmark for **TimeRLM**, a Recursive Language Model formulation for
 time-series, and **AnomalyXL**, a synthetic long-context anomaly-localization benchmark
 released together with its generator.
 
-🤗 **[TimeRLM / AnomalyXL datasets on Hugging Face](https://huggingface.co/collections/nz00shuuuu/timerlm-anomalyxl-datasets)**
-
 TimeRLM treats a long recording as an environment variable rather than something to
 ingest: the signal lives in a file in a sandboxed Python REPL, and the model queries it
 over multiple turns with `numpy`/`scipy` — and, in the image variant, with a `look()`
@@ -72,10 +70,6 @@ or a direction-and-lag composite), and a **coarse** multiple-choice projection. 
 the signal fixed isolates the effect of evidence-grounded scoring from that of the
 multiple-choice format, with no different-signal confounder.
 
-The released shards — `anomalyxl-precise`, `anomalyxl-coarse`, and the real ECG/sleep
-`anomalyxl-generalization` set — are collected on
-🤗 [Hugging Face](https://huggingface.co/collections/nz00shuuuu/timerlm-anomalyxl-datasets).
-
 ## What's not included
 
 To be explicit about the boundary of this artifact:
@@ -92,15 +86,6 @@ Every baseline row in the paper *is* reproducible from this repo: the three TSLM
 (`anomalyXL/scripts/classical_baseline.py`). All four are scored by the same scorer as
 TimeRLM — enforced by `environments/timeseries_qa/tests/test_scorer_parity.py`, which
 fails if the subprojects' vendored copies ever drift apart.
-
-## Acknowledgements
-
-- **`rlm`** ([PrimeIntellect-ai/rlm](https://github.com/PrimeIntellect-ai/rlm)) — the
-  recursive agent harness, vendored here as `rlm-harness/` (see its `NOTICE`), together
-  with [prime-rl](https://github.com/PrimeIntellect-ai/prime-rl) and
-  [verifiers](https://github.com/PrimeIntellect-ai/verifiers).
-- **PhysioNet** — the Long Term AF Database and the 2018 Sleep-PSG challenge set, from
-  which the generalization windows are spliced.
 
 ## License
 
